@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Black Clover — Enter the Kingdom"
+version = "1.0.0"
+id = "artifacts/black-clover"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26183
+
+[services.development]
+run = "pnpm --filter @workspace/black-clover run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/black-clover", "run", "build" ]
+publicDir = "artifacts/black-clover/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26183"
+BASE_PATH = "/"
